@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دعوة زفاف: شهاب & شمس</title>
+    
+    <!-- Meta tags for premium presentation and sharing -->
+    <meta name="description" content="يتشرف شهاب سلامة & شمس نزيه بدعوتكم لمشاركتهم فرحة العمر في ليلة من ليالي العمر البهيجة. حضوركم يسعدنا وعقباكم في المسرات.">
+    <meta property="og:title" content="دعوة زفاف: شهاب & شمس">
+    <meta property="og:description" content="يتشرف شهاب سلامة & شمس نزيه بدعوتكم لمشاركتهم فرحة العمر. حضوركم يسعدنا وعقباكم في المسرات.">
+    <meta property="og:type" content="website">
+    
+    <!-- Google Fonts for High-End Arabic Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cairo:wght@300;400;700;900&family=Reem+Kufi:wght@400;500;600;700&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================================================
+           1. CORE STYLES & CSS CUSTOM PROPERTIES
+           ========================================================================== */
+        :root {
+            /* Palette colors */
+            --bg-color: #03170c; /* Very deep dark emerald green */
+            --bg-gradient: radial-gradient(circle, #052614 0%, #021209 100%);
+            --card-bg: #fdfbf7; /* Elegant Off-white / Ivory */
+            
+            /* Metallic Gold Gradients */
+            --gold-primary: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #aa771c 100%);
+            --gold-light: linear-gradient(135deg, #ffe066 0%, #e6c250 50%, #b88d22 100%);
+            --gold-border: linear-gradient(135deg, #e6c250, #b88d22, #e6c250);
+            --gold-text-color: #c59b27;
+            --text-dark: #1f2522; /* High-contrast Charcoal Green */
+            --text-light: #fdfbf7;
+            
+            /* Fonts */
+            --font-cursive: 'Amiri', serif;
+            --font-headings: 'Reem Kufi', sans-serif;
+            --font-body: 'Tajawal', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: var(--font-body);
+            background: var(--bg-color);
+            background: var(--bg-gradient);
+            color: var(--text-light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1500px; /* Crucial for 3D gate effects */
+        }
+
+        /* Ambient Sparkles Background Canvas */
+        #particle-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* ==========================================================================
+           2. 3D GATE LANDING VIEW (THE ENTRANCE)
+           ========================================================================== */
+        #gate-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1500px; /* Setup 3D viewport */
+            overflow: hidden;
+            transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1), 
+                        visibility 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Left and Right gate leaves */
+        .gate-door-wrapper {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            transform-style: preserve-3d;
+        }
+
+        .gate-door {
+            flex: 1;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 2.5s cubic-bezier(0.4, 0, 0.2, 1);
+            background-color: #041c0e;
+            /* Majestic wooden panel design using CSS gradients and box-shadows */
+            background-image: 
+                radial-gradient(ellipse at center, rgba(6, 42, 21, 0.4) 0%, rgba(2, 12, 6, 0.8) 100%),
+                linear-gradient(to right, rgba(0,0,0,0.4), rgba(0,0,0,0) 20%, rgba(0,0,0,0) 80%, rgba(0,0,0,0.5) 100%);
+            box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.9);
+            border: 4px solid #020d07;
+        }
+
+        /* Symmetrical gold borders and panel frames on doors */
+        .gate-door::before {
+            content: '';
+            position: absolute;
+            top: 8%;
+            bottom: 8%;
+            border: 2px solid #b88d22;
+            opacity: 0.65;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.2), inset 0 0 15px rgba(212, 175, 55, 0.2);
+            border-radius: 8px;
+            pointer-events: none;
+        }
+
+        .gate-door-left {
+            transform-origin: left center;
+            border-right: 2px solid #e6c250;
+        }
+
+        .gate-door-left::before {
+            left: 12%;
+            right: 4%;
+        }
+
+        .gate-door-right {
+            transform-origin: right center;
+            border-left: 2px solid #e6c250;
+        }
+
+        .gate-door-right::before {
+            right: 12%;
+            left: 4%;
+        }
+
+        /* Large golden door handles/rings in the middle */
+        .door-handle-container {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 60px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .gate-door-left .door-handle-container {
+            right: 15px; /* Sits near the center seam inside the left door */
+        }
+
+        .gate-door-right .door-handle-container {
+            left: 15px; /* Sits near the center seam inside the right door */
+        }
+
+        .door-handle-base {
+            width: 20px;
+            height: 20px;
+            background: var(--gold-light);
+            border-radius: 50%;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        .door-handle-ring {
+            width: 66px;
+            height: 66px;
+            border: 7px solid #e6c250;
+            border-radius: 50%;
+            background: transparent;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.6), inset 0 4px 10px rgba(0,0,0,0.4);
+            position: absolute;
+            top: -23px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .gate-door-left .door-handle-ring {
+            right: 0;
+            transform-origin: 80% center;
+        }
+
+        .gate-door-right .door-handle-ring {
+            left: 0;
+            transform-origin: 20% center;
+        }
+
+        /* Door ring rattle animation on hover */
+        .door-handle-ring:hover {
+            transform: rotate(5deg) scale(1.02);
+        }
+
+        /* Open State Swing Animation Classes (Cinematic 3D Flythrough) */
+        .gate-door-left.open-left {
+            transform: translateZ(600px) rotateY(-135deg) translateX(-180px);
+            opacity: 0;
+        }
+
+        .gate-door-right.open-right {
+            transform: translateZ(600px) rotateY(135deg) translateX(180px);
+            opacity: 0;
+        }
+
+        .gate-overlay-fadeout {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* Divine Light Flare (Visual Transition wipe) */
+        .light-flare {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, rgba(255, 235, 150, 1) 0%, rgba(212, 175, 55, 0.6) 40%, rgba(212, 175, 55, 0) 70%);
+            border-radius: 50%;
+            z-index: 1008;
+            opacity: 0;
+            transform: scale(0.5);
+            pointer-events: none;
+            transition: transform 1.2s cubic-bezier(0.1, 0.8, 0.3, 1), opacity 0.8s ease;
+        }
+        .flare-active {
+            opacity: 1;
+            transform: scale(4.5);
+        }
+
+        /* Royal Door Architectural Details (Panels) */
+        .gate-panel-top, .gate-panel-bottom {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70%;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            background: rgba(0,0,0,0.25);
+            box-shadow: inset 0 4px 20px rgba(0,0,0,0.5);
+            border-radius: 4px;
+        }
+
+        .gate-panel-top {
+            top: 15%;
+            height: 30%;
+        }
+
+        .gate-panel-bottom {
+            bottom: 15%;
+            height: 30%;
+        }
+
+        /* Interactive Call-To-Action Button Overlay */
+        #open-gate-btn {
+            position: absolute;
+            z-index: 1010;
+            padding: 16px 36px;
+            font-family: var(--font-headings);
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            background: var(--gold-light);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4), 
+                        0 0 0 5px rgba(212, 175, 55, 0.15);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            outline: none;
+            letter-spacing: 0.5px;
+            text-shadow: 0 1px 1px rgba(255, 255, 255, 0.5);
+            animation: pulseGlow 2s infinite alternate;
+        }
+
+        #open-gate-btn:hover {
+            transform: scale(1.08) translateY(-3px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.6), 
+                        0 0 0 8px rgba(212, 175, 55, 0.3);
+        }
+
+        #open-gate-btn:active {
+            transform: scale(0.98) translateY(1px);
+        }
+
+        #open-gate-btn.btn-fade {
+            opacity: 0;
+            transform: scale(0.7) translateY(-20px);
+            pointer-events: none;
+            transition: all 0.6s ease;
+        }
+
+        @keyframes pulseGlow {
+            0% {
+                box-shadow: 0 5px 20px rgba(212, 175, 55, 0.3), 0 0 0 0px rgba(212, 175, 55, 0.2);
+            }
+            100% {
+                box-shadow: 0 15px 35px rgba(212, 175, 55, 0.6), 0 0 0 10px rgba(212, 175, 55, 0);
+            }
+        }
+
+        /* ==========================================================================
+           3. MAIN INVITATION CARD (REVEALED BACKGROUND)
+           ========================================================================== */
+        #invitation-card-container {
+            width: 90%;
+            max-width: 600px;
+            z-index: 10;
+            position: relative;
+            transform: translateZ(-500px) rotateX(20deg) scale(0.65);
+            opacity: 0;
+            visibility: hidden;
+            transition: transform 2.5s cubic-bezier(0.19, 1, 0.22, 1), 
+                        opacity 2s ease-out;
+        }
+
+        #invitation-card-container.reveal-card {
+            transform: translateZ(0) rotateX(0) scale(1);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .invitation-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 45px 35px;
+            color: var(--text-dark);
+            text-align: center;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65),
+                        inset 0 0 40px rgba(212, 175, 55, 0.08);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            /* 3D tilt styles */
+            transform-style: preserve-3d;
+            transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* Card texture simulation */
+        .invitation-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(rgba(0, 0, 0, 0.01) 1px, transparent 0);
+            background-size: 8px 8px;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        /* ==========================================================================
+           4. CARD GOLDEN BORDERS & CORNER ORNAMENTS
+           ========================================================================== */
+        .card-borders-svg {
+            position: absolute;
+            top: 15px;
+            bottom: 15px;
+            left: 15px;
+            right: 15px;
+            width: calc(100% - 30px);
+            height: calc(100% - 30px);
+            pointer-events: none;
+            z-index: 4;
+        }
+        
+        .border-rect-outer {
+            stroke-dasharray: 500;
+            stroke-dashoffset: 500;
+            transition: stroke-dashoffset 2.5s cubic-bezier(0.19, 1, 0.22, 1) 0.6s;
+        }
+        
+        .reveal-card .border-rect-outer {
+            stroke-dashoffset: 0;
+        }
+
+        /* SVG Gold Corner Ornaments for authentic physical luxury card look */
+        .corner-ornament {
+            position: absolute;
+            width: 55px;
+            height: 55px;
+            fill: #d4af37;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .corner-top-left {
+            top: 22px;
+            left: 22px;
+        }
+
+        .corner-top-right {
+            top: 22px;
+            right: 22px;
+            transform: scaleX(-1);
+        }
+
+        .corner-bottom-left {
+            bottom: 22px;
+            left: 22px;
+            transform: scaleY(-1);
+        }
+
+        .corner-bottom-right {
+            bottom: 22px;
+            right: 22px;
+            transform: scale(-1);
+        }
+
+        /* Header / Footer Center Medallions */
+        .header-medallion {
+            width: 80px;
+            height: 40px;
+            fill: #d4af37;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .footer-medallion {
+            width: 80px;
+            height: 40px;
+            fill: #d4af37;
+            margin-top: 15px;
+            transform: scaleY(-1);
+            position: relative;
+            z-index: 5;
+        }
+
+        /* ==========================================================================
+           5. INVITATION CONTENT & TYPOGRAPHY HIERARCHY
+           ========================================================================== */
+        
+        /* Welcoming Verse Section */
+        .bismillah {
+            font-family: var(--font-cursive);
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--gold-text-color);
+            margin-bottom: 12px;
+            text-shadow: 0 1px 0px rgba(255,255,255,0.8);
+            position: relative;
+            z-index: 5;
+        }
+
+        .welcome-phrase {
+            font-family: var(--font-cursive);
+            font-size: 1.35rem;
+            line-height: 1.8;
+            color: #4a544f;
+            max-width: 90%;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 5;
+        }
+
+        /* Couple Names Section */
+        .couple-names-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 15px 0 25px 0;
+            width: 100%;
+            position: relative;
+            z-index: 5;
+        }
+
+        .couple-name {
+            font-family: var(--font-headings);
+            font-size: 2.3rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin: 5px 0;
+            background: linear-gradient(120deg, #aa771c 0%, #ffe066 30%, #d4af37 50%, #ffe066 70%, #aa771c 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+            animation: goldShine 5s linear infinite;
+        }
+
+        @keyframes goldShine {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .heart-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 8px 0;
+            width: 100%;
+        }
+
+        .heart-line {
+            height: 1.5px;
+            background: linear-gradient(to right, transparent, #d4af37, transparent);
+            flex-grow: 1;
+            max-width: 80px;
+        }
+
+        .heart-icon {
+            color: #d4af37;
+            font-size: 1.8rem;
+            margin: 0 15px;
+            animation: pulseHeart 1.5s infinite ease-in-out alternate;
+            filter: drop-shadow(0 2px 4px rgba(212,175,55,0.4));
+        }
+
+        @keyframes pulseHeart {
+            0% { transform: scale(0.9); }
+            100% { transform: scale(1.15); }
+        }
+
+        /* Wedding Details Section */
+        .details-wrapper {
+            margin: 15px 0 20px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 100%;
+            position: relative;
+            z-index: 5;
+        }
+
+        .detail-item {
+            background: rgba(212, 175, 55, 0.03);
+            border-top: 1px solid rgba(212, 175, 55, 0.12);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.12);
+            padding: 14px 20px;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .detail-label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #8c7847;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .detail-value {
+            font-size: 1.12rem;
+            color: var(--text-dark);
+            font-weight: 500;
+            line-height: 1.6;
+        }
+
+        .venue-value {
+            font-family: var(--font-body);
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #123820; /* Royal dark green */
+        }
+
+        .closing-phrase {
+            font-family: var(--font-cursive);
+            font-size: 1.45rem;
+            color: var(--gold-text-color);
+            margin-top: 15px;
+            text-shadow: 0 1px 0px rgba(255,255,255,0.8);
+            position: relative;
+            z-index: 5;
+        }
+
+        /* ==========================================================================
+           6. FLOATING MUSIC CONTROLLER (GLASSMORPHISM WITH SOUNDWAVE)
+           ========================================================================== */
+        #music-control-btn {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            width: 90px;
+            height: 44px;
+            border-radius: 22px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px) saturate(160%);
+            -webkit-backdrop-filter: blur(12px) saturate(160%);
+            border: 1.5px solid rgba(214, 175, 55, 0.45);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 14px;
+            cursor: pointer;
+            z-index: 1005;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            outline: none;
+        }
+
+        #music-control-btn:hover {
+            transform: scale(1.08);
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(214, 175, 55, 0.7);
+        }
+
+        #music-control-btn:active {
+            transform: scale(0.95);
+        }
+
+        .music-icon {
+            width: 20px;
+            height: 20px;
+            fill: #d4af37;
+            transition: fill 0.3s ease;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+
+        /* Rotation animation when music is playing */
+        .music-playing .music-icon {
+            animation: rotateMusic 4s linear infinite;
+        }
+
+        @keyframes rotateMusic {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Animated Sound Wave Bars */
+        .sound-wave {
+            display: flex;
+            align-items: flex-end;
+            gap: 3px;
+            height: 16px;
+        }
+
+        .sound-wave span {
+            display: block;
+            width: 2.5px;
+            height: 100%;
+            background: #d4af37;
+            border-radius: 1px;
+            transform-origin: bottom;
+            transform: scaleY(0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .music-playing .sound-wave span {
+            animation: waveBounce 1.2s ease-in-out infinite alternate;
+        }
+
+        .music-playing .sound-wave span:nth-child(1) { animation-delay: 0.1s; animation-duration: 0.8s; }
+        .music-playing .sound-wave span:nth-child(2) { animation-delay: 0.3s; animation-duration: 1.1s; }
+        .music-playing .sound-wave span:nth-child(3) { animation-delay: 0.0s; animation-duration: 0.9s; }
+        .music-playing .sound-wave span:nth-child(4) { animation-delay: 0.4s; animation-duration: 1.0s; }
+
+        @keyframes waveBounce {
+            0% { transform: scaleY(0.2); }
+            100% { transform: scaleY(1); }
+        }
+
+        /* Ambient floating golden stars on body background */
+        .sparkle {
+            position: absolute;
+            background: radial-gradient(circle, rgba(255,224,102,1) 0%, rgba(212,175,55,0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: floatUp 6s linear infinite;
+            z-index: 2;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0.3);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.8;
+            }
+            80% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* ==========================================================================
+           7. RESPONSIVENESS AND MOBILE VIEWPORTS
+           ========================================================================== */
+        @media (max-width: 768px) {
+            body {
+                perspective: 1000px; /* Adjust 3D depth to look closer on mobile */
+            }
+
+            .gate-door::before {
+                top: 5%;
+                bottom: 5%;
+            }
+
+            .gate-door-left::before {
+                left: 10%;
+                right: 3%;
+            }
+
+            .gate-door-right::before {
+                right: 10%;
+                left: 3%;
+            }
+
+            .gate-panel-top, .gate-panel-bottom {
+                width: 80%;
+            }
+
+            #open-gate-btn {
+                font-size: 1.15rem;
+                padding: 14px 28px;
+            }
+
+            .invitation-card {
+                padding: 30px 20px;
+            }
+
+            /* Responsive fluid typography */
+            .bismillah {
+                font-size: 1.35rem;
+            }
+
+            .welcome-phrase {
+                font-size: 1.1rem;
+                margin-bottom: 15px;
+            }
+
+            .couple-name {
+                font-size: 1.7rem;
+            }
+
+            .heart-icon {
+                font-size: 1.4rem;
+                margin: 0 10px;
+            }
+
+            .detail-value {
+                font-size: 1rem;
+            }
+
+            .venue-value {
+                font-size: 1.05rem;
+            }
+
+            .closing-phrase {
+                font-size: 1.25rem;
+            }
+
+            #music-control-btn {
+                top: 15px;
+                right: 15px;
+                width: 80px;
+                height: 38px;
+                padding: 0 10px;
+            }
+
+            .music-icon {
+                width: 16px;
+                height: 16px;
+            }
+
+            .sound-wave {
+                gap: 2px;
+                height: 12px;
+            }
+
+            .sound-wave span {
+                width: 2px;
+            }
+            
+            .corner-ornament {
+                width: 42px;
+                height: 42px;
+            }
+        }
+
+        @media (max-height: 700px) and (min-width: 300px) {
+            /* Compact layout for short/landscape aspect ratio phones */
+            .invitation-card {
+                padding: 20px 15px;
+            }
+            .couple-names-wrapper {
+                margin: 5px 0 10px 0;
+            }
+            .details-wrapper {
+                gap: 8px;
+                margin: 5px 0;
+            }
+            .detail-item {
+                padding: 8px 15px;
+            }
+            .welcome-phrase {
+                margin-bottom: 8px;
+            }
+            .footer-medallion {
+                display: none;
+            }
+            .header-medallion {
+                margin-bottom: 2px;
+            }
+        }
+
+        /* 3D Royal Gate Center Seal Medallion */
+        .gate-seal-half {
+            position: absolute;
+            top: 50%;
+            width: 35px;
+            height: 70px;
+            background: var(--gold-light);
+            border: 2px solid #d4af37;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5), inset 0 0 10px rgba(0,0,0,0.4);
+            z-index: 11;
+            transition: transform 2.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 1s ease 1.5s;
+        }
+
+        .gate-seal-left {
+            right: 0;
+            border-top-left-radius: 35px;
+            border-bottom-left-radius: 35px;
+            border-right: none;
+            transform: translateY(-50%) translateX(1px);
+            transform-origin: left center;
+        }
+
+        .gate-door-left.open-left .gate-seal-left {
+            transform: translateY(-50%) rotateY(-115deg);
+            opacity: 0.1;
+        }
+
+        .gate-seal-right {
+            left: 0;
+            border-top-right-radius: 35px;
+            border-bottom-right-radius: 35px;
+            border-left: none;
+            transform: translateY(-50%) translateX(-1px);
+            transform-origin: right center;
+        }
+
+        .gate-door-right.open-right .gate-seal-right {
+            transform: translateY(-50%) rotateY(115deg);
+            opacity: 0.1;
+        }
+
+        /* Glow leakage inside doors center seam */
+        .gate-door-wrapper::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(255, 224, 102, 0.7), transparent);
+            box-shadow: 0 0 10px rgba(255, 224, 102, 0.8);
+            z-index: 2;
+            pointer-events: none;
+            transition: opacity 1.5s ease;
+        }
+
+        .gate-door-left.open-left ~ .gate-door-wrapper::after,
+        .gate-left-opened::after {
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient Sparkle Canvas (Dynamic drifting particles background) -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- FLOATING MUSIC CONTROLLER -->
+    <button id="music-control-btn" aria-label="تشغيل/إيقاف الموسيقى">
+        <!-- SVG Musical Note Icon -->
+        <svg class="music-icon" viewBox="0 0 24 24">
+            <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h6V3h-8z"/>
+        </svg>
+        <div class="sound-wave" id="sound-wave">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </button>
+
+    <!-- BACKGROUND AUDIO PLAYER
+         * TO CHANGE THE MUSIC: Update the 'src' attribute below with the URL of your preferred track.
+         * You can use a local path (e.g., "music.mp3") if the file is placed in the same folder.
+    -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3" type="audio/mpeg">
+        متصفحك لا يدعم تشغيل ملفات الصوت.
+    </audio>
+
+    <!-- 3D PALACE GATE LANDING VIEW (THE ENTRANCE) -->
+    <div id="gate-overlay">
+        <!-- Overlay Interactive Button -->
+        <button id="open-gate-btn">اضغط لفتح الدعوة</button>
+        <!-- Divine Light Flare -->
+        <div class="light-flare" id="light-flare"></div>
+        
+        <div class="gate-door-wrapper">
+            <!-- Left Palace Door -->
+            <div class="gate-door gate-door-left" id="gate-left">
+                <div class="gate-panel-top"></div>
+                <div class="door-handle-container">
+                    <div class="door-handle-base">
+                        <div class="door-handle-ring"></div>
+                    </div>
+                </div>
+                <div class="gate-seal-half gate-seal-left"></div>
+                <div class="gate-panel-bottom"></div>
+            </div>
+            
+            <!-- Right Palace Door -->
+            <div class="gate-door gate-door-right" id="gate-right">
+                <div class="gate-panel-top"></div>
+                <div class="door-handle-container">
+                    <div class="door-handle-base">
+                        <div class="door-handle-ring"></div>
+                    </div>
+                </div>
+                <div class="gate-seal-half gate-seal-right"></div>
+                <div class="gate-panel-bottom"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN INVITATION CARD (REVEALED CONTENT) -->
+    <div id="invitation-card-container">
+        <div class="invitation-card">
+            <!-- SVG Gold Borders (Self-drawing on reveal) -->
+            <svg class="card-borders-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <rect class="border-rect-outer" x="2" y="2" width="96" height="96" rx="2" fill="none" stroke="url(#gold-grad)" stroke-width="0.8"/>
+                <rect x="3.5" y="3.5" width="93" height="93" rx="1.5" fill="none" stroke="url(#gold-grad)" stroke-width="0.3" stroke-dasharray="1, 1"/>
+                <defs>
+                    <linearGradient id="gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#ffe066" />
+                        <stop offset="50%" stop-color="#d4af37" />
+                        <stop offset="100%" stop-color="#aa771c" />
+                    </linearGradient>
+                </defs>
+            </svg>
+
+            <!-- SVG Corner Ornaments -->
+            <!-- Top Left Corner -->
+            <svg class="corner-ornament corner-top-left" viewBox="0 0 100 100">
+                <path d="M0,0 L100,0 C80,20 60,30 50,50 C40,30 20,20 0,0 Z M0,0 L0,100 C20,80 30,60 50,50 C30,40 20,20 0,0 Z M30,30 C35,25 45,25 50,30 C45,35 35,35 30,30 Z M20,20 C30,10 40,10 50,20 C40,30 30,30 20,20 Z" />
+            </svg>
+            <!-- Top Right Corner -->
+            <svg class="corner-ornament corner-top-right" viewBox="0 0 100 100">
+                <path d="M0,0 L100,0 C80,20 60,30 50,50 C40,30 20,20 0,0 Z M0,0 L0,100 C20,80 30,60 50,50 C30,40 20,20 0,0 Z M30,30 C35,25 45,25 50,30 C45,35 35,35 30,30 Z M20,20 C30,10 40,10 50,20 C40,30 30,30 20,20 Z" />
+            </svg>
+            <!-- Bottom Left Corner -->
+            <svg class="corner-ornament corner-bottom-left" viewBox="0 0 100 100">
+                <path d="M0,0 L100,0 C80,20 60,30 50,50 C40,30 20,20 0,0 Z M0,0 L0,100 C20,80 30,60 50,50 C30,40 20,20 0,0 Z M30,30 C35,25 45,25 50,30 C45,35 35,35 30,30 Z M20,20 C30,10 40,10 50,20 C40,30 30,30 20,20 Z" />
+            </svg>
+            <!-- Bottom Right Corner -->
+            <svg class="corner-ornament corner-bottom-right" viewBox="0 0 100 100">
+                <path d="M0,0 L100,0 C80,20 60,30 50,50 C40,30 20,20 0,0 Z M0,0 L0,100 C20,80 30,60 50,50 C30,40 20,20 0,0 Z M30,30 C35,25 45,25 50,30 C45,35 35,35 30,30 Z M20,20 C30,10 40,10 50,20 C40,30 30,30 20,20 Z" />
+            </svg>
+
+            <!-- Decorative Gold Header Medallion -->
+            <svg class="header-medallion" viewBox="0 0 100 50">
+                <path d="M10,50 C20,40 30,20 50,20 C70,20 80,40 90,50 C80,30 70,0 50,0 C30,0 20,30 10,50 Z M40,25 C45,20 55,20 60,25 C55,30 45,30 40,25 Z" fill="#d4af37"/>
+            </svg>
+
+            <!-- Welcoming Text -->
+            <h2 class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</h2>
+            <p class="welcome-phrase">
+                بقلوب تملؤها البهجة والسرور ومشاعر تفيض بالمحبة والتقدير، يسرنا دعوتكم لحضور حفل زفافنا ومشاركتنا فرحتنا الكبرى وتوثيق أسعد لحظات العمر.
+            </p>
+
+            <!-- Groom and Bride Names -->
+            <div class="couple-names-wrapper">
+                <h1 class="couple-name">الأستاذ: شهاب سلامة</h1>
+                
+                <div class="heart-divider">
+                    <div class="heart-line"></div>
+                    <span class="heart-icon">❤</span>
+                    <div class="heart-line"></div>
+                </div>
+                
+                <h1 class="couple-name">الآنسة: شمس نزيه</h1>
+            </div>
+
+            <!-- Details Section -->
+            <div class="details-wrapper">
+                <!-- Date & Time -->
+                <div class="detail-item">
+                    <span class="detail-label">التاريخ والوقت</span>
+                    <span class="detail-value">يوم الخميس الموافق 30 يوليو 2026 مـ</span>
+                    <span class="detail-value">(30 - 07 - 2026)</span>
+                </div>
+                
+                <!-- Venue & Address -->
+                <div class="detail-item">
+                    <span class="detail-label">مكان الحفل</span>
+                    <span class="venue-value">قاعة الملوك</span>
+                    <span class="detail-value">طهواي - أشمون - المنوفية</span>
+                </div>
+            </div>
+
+            <!-- Closing phrase -->
+            <p class="closing-phrase">
+                حضوركم يسعدنا وعقباكم في المسرات
+            </p>
+
+            <!-- Decorative Gold Footer Medallion -->
+            <svg class="footer-medallion" viewBox="0 0 100 50">
+                <path d="M10,50 C20,40 30,20 50,20 C70,20 80,40 90,50 C80,30 70,0 50,0 C30,0 20,30 10,50 Z M40,25 C45,20 55,20 60,25 C55,30 45,30 40,25 Z" fill="#d4af37"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+       8. JAVASCRIPT: CONTROLLER & EFFECTS
+       ========================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // DOM Elements
+            const openGateBtn = document.getElementById('open-gate-btn');
+            const gateOverlay = document.getElementById('gate-overlay');
+            const gateLeft = document.getElementById('gate-left');
+            const gateRight = document.getElementById('gate-right');
+            const invitationCard = document.getElementById('invitation-card-container');
+            const card = document.querySelector('.invitation-card');
+            const bgMusic = document.getElementById('bg-music');
+            const musicBtn = document.getElementById('music-control-btn');
+            const canvas = document.getElementById('particle-canvas');
+            const ctx = canvas.getContext('2d');
+
+            let musicPlaying = false;
+
+            /* ==========================================
+               A. BACKGROUND PARTICLES & ORGANIC EFFECTS (CANVAS SYSTEM)
+               ========================================== */
+            let particlesArray = [];
+            const numberOfParticles = 35;
+            const numberOfPetals = 8;
+
+            // Set responsive canvas bounds
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            // Background sparkle particle blueprint
+            class Particle {
+                constructor() {
+                    this.reset();
+                }
+
+                reset() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = canvas.height + Math.random() * 100;
+                    this.size = Math.random() * 2.8 + 1.2; // Golden particle radius
+                    this.speedY = -(Math.random() * 0.7 + 0.2); // Upward drift speed
+                    this.speedX = (Math.random() * 0.3 - 0.15); // Soft drift sideways
+                    this.opacity = Math.random() * 0.6 + 0.1;
+                    this.opacityChange = 0.002 + Math.random() * 0.004;
+                    this.growing = true;
+                }
+
+                update() {
+                    this.y += this.speedY;
+                    this.x += this.speedX;
+
+                    // Breathe / Twinkle effect (fluctuating opacity)
+                    if (this.growing) {
+                        this.opacity += this.opacityChange;
+                        if (this.opacity >= 0.8) this.growing = false;
+                    } else {
+                        this.opacity -= this.opacityChange;
+                        if (this.opacity <= 0.1) this.growing = true;
+                    }
+
+                    // Recycle particle if it drifts off the top or sides
+                    if (this.y < -10 || this.x < -10 || this.x > canvas.width + 10) {
+                        this.reset();
+                        this.y = canvas.height + 5;
+                    }
+                }
+
+                draw() {
+                    ctx.beginPath();
+                    let grad = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.size);
+                    grad.addColorStop(0, `rgba(255, 224, 102, ${this.opacity})`);
+                    grad.addColorStop(0.4, `rgba(212, 175, 55, ${this.opacity * 0.8})`);
+                    grad.addColorStop(1, 'rgba(212, 175, 55, 0)');
+                    ctx.fillStyle = grad;
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            // Interactive Pointer Sparkle blueprint
+            class SparkleParticle {
+                constructor(x, y, isExplosion = false) {
+                    this.x = x;
+                    this.y = y;
+                    this.size = Math.random() * 2.5 + 1.2;
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = isExplosion ? (Math.random() * 3 + 1.2) : (Math.random() * 1.5 + 0.4);
+                    this.speedX = Math.cos(angle) * speed;
+                    this.speedY = Math.sin(angle) * speed - 0.2; // Slight upward bias
+                    this.opacity = 1.0;
+                    this.fadeSpeed = Math.random() * 0.015 + 0.015;
+                    this.color = Math.random() < 0.55 ? '#ffe066' : '#d4af37';
+                }
+
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    this.opacity -= this.fadeSpeed;
+                }
+
+                draw() {
+                    ctx.beginPath();
+                    ctx.fillStyle = this.color;
+                    ctx.globalAlpha = Math.max(0, this.opacity);
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.globalAlpha = 1.0; // Reset
+                }
+            }
+
+            // Falling Golden Rose Petals
+            class Petal {
+                constructor() {
+                    this.reset();
+                }
+
+                reset() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = -30 - Math.random() * 100;
+                    this.size = Math.random() * 7 + 5; // Petal size bounds
+                    this.speedY = Math.random() * 0.55 + 0.35; // Gentle downward speed
+                    this.speedX = Math.random() * 0.4 - 0.2;
+                    this.angle = Math.random() * Math.PI * 2;
+                    this.spin = Math.random() * 0.015 - 0.0075;
+                    this.opacity = Math.random() * 0.45 + 0.25;
+                    this.sway = Math.random() * 100;
+                    this.swaySpeed = Math.random() * 0.015 + 0.005;
+                }
+
+                update() {
+                    this.y += this.speedY;
+                    this.x += this.speedX + Math.sin(this.sway) * 0.3;
+                    this.sway += this.swaySpeed;
+                    this.angle += this.spin;
+                    
+                    if (this.y > canvas.height + 30) {
+                        this.reset();
+                    }
+                }
+
+                draw() {
+                    ctx.save();
+                    ctx.translate(this.x, this.y);
+                    ctx.rotate(this.angle);
+                    ctx.globalAlpha = this.opacity;
+                    
+                    ctx.beginPath();
+                    let grad = ctx.createLinearGradient(-this.size, -this.size, this.size, this.size);
+                    grad.addColorStop(0, '#ffe066');
+                    grad.addColorStop(0.5, '#d4af37');
+                    grad.addColorStop(1, '#aa771c');
+                    ctx.fillStyle = grad;
+                    
+                    // Symmetrical leaf shape using curves
+                    ctx.moveTo(0, -this.size);
+                    ctx.bezierCurveTo(this.size * 0.8, -this.size * 0.8, this.size * 0.8, this.size * 0.8, 0, this.size);
+                    ctx.bezierCurveTo(-this.size * 0.8, this.size * 0.8, -this.size * 0.8, -this.size * 0.8, 0, -this.size);
+                    ctx.fill();
+                    
+                    ctx.restore();
+                    ctx.globalAlpha = 1.0;
+                }
+            }
+
+            // Populate all particles (Dust and Petals)
+            function initParticles() {
+                particlesArray = [];
+                // Background Dust
+                for (let i = 0; i < numberOfParticles; i++) {
+                    let p = new Particle();
+                    p.y = Math.random() * canvas.height;
+                    particlesArray.push(p);
+                }
+                // Falling Petals
+                for (let i = 0; i < numberOfPetals; i++) {
+                    let petal = new Petal();
+                    petal.y = Math.random() * canvas.height;
+                    particlesArray.push(petal);
+                }
+            }
+            initParticles();
+
+            // Continuous animation loop
+            function animateParticles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = particlesArray.length - 1; i >= 0; i--) {
+                    const p = particlesArray[i];
+                    p.update();
+                    p.draw();
+                    
+                    // Remove faded cursor sparkles
+                    if (p instanceof SparkleParticle && p.opacity <= 0) {
+                        particlesArray.splice(i, 1);
+                    }
+                }
+                requestAnimationFrame(animateParticles);
+            }
+            animateParticles();
+
+            // Spawn sparkles on mouse move / drag
+            window.addEventListener('mousemove', (e) => {
+                if (Math.random() < 0.35) {
+                    particlesArray.push(new SparkleParticle(e.clientX, e.clientY));
+                }
+            });
+
+            window.addEventListener('touchmove', (e) => {
+                const touch = e.touches[0];
+                if (Math.random() < 0.35) {
+                    particlesArray.push(new SparkleParticle(touch.clientX, touch.clientY));
+                }
+            }, { passive: true });
+
+            // Sparkle burst on click
+            window.addEventListener('click', (e) => {
+                // Prevent spawning on the main buttons to avoid cluttering
+                if (e.target.closest('#open-gate-btn') || e.target.closest('#music-control-btn')) return;
+                for (let i = 0; i < 12; i++) {
+                    particlesArray.push(new SparkleParticle(e.clientX, e.clientY, true));
+                }
+            });
+
+
+            /* ==========================================
+               B. 3D CARD PARALLAX TILT EFFECT
+               ========================================== */
+            document.addEventListener('mousemove', (e) => {
+                if (!invitationCard.classList.contains('reveal-card')) return;
+                
+                const xAxis = (window.innerWidth / 2 - e.clientX) / 20; // rotation limit Y
+                const yAxis = (window.innerHeight / 2 - e.clientY) / 20; // rotation limit X
+                
+                card.style.transform = `rotateY(${xAxis}deg) rotateX(${-yAxis}deg)`;
+            });
+
+            // Mobile tilt parallax through touch dragging
+            document.addEventListener('touchmove', (e) => {
+                if (!invitationCard.classList.contains('reveal-card')) return;
+                const touch = e.touches[0];
+                const xAxis = (window.innerWidth / 2 - touch.clientX) / 15;
+                const yAxis = (window.innerHeight / 2 - touch.clientY) / 15;
+                
+                card.style.transform = `rotateY(${xAxis}deg) rotateX(${-yAxis}deg)`;
+            }, { passive: true });
+
+            // Restore alignment on pointer leave / touch end
+            function resetCardTilt() {
+                card.style.transform = `rotateY(0deg) rotateX(0deg)`;
+            }
+            document.addEventListener('mouseleave', resetCardTilt);
+            document.addEventListener('touchend', resetCardTilt);
+
+
+            /* ==========================================
+               C. AUDIO LOGIC & CONTROLLER
+               ========================================== */
+            function toggleMusic(playState) {
+                if (playState === true || (playState === undefined && !musicPlaying)) {
+                    bgMusic.play()
+                        .then(() => {
+                            musicPlaying = true;
+                            musicBtn.classList.add('music-playing');
+                        })
+                        .catch(err => {
+                            console.log("Autoplay blocked or audio load error.", err);
+                            musicPlaying = false;
+                            musicBtn.classList.remove('music-playing');
+                        });
+                } else {
+                    bgMusic.pause();
+                    musicPlaying = false;
+                    musicBtn.classList.remove('music-playing');
+                }
+            }
+
+            musicBtn.addEventListener('click', () => {
+                toggleMusic();
+            });
+
+
+            /* ==========================================
+               D. INTERACTION & 3D DOOR OPENING
+               ========================================== */
+            openGateBtn.addEventListener('click', () => {
+                // 1. Hide the open button
+                openGateBtn.classList.add('btn-fade');
+
+                // 2. Play background music
+                toggleMusic(true);
+
+                // 3. Open the doors
+                gateLeft.classList.add('open-left');
+                gateRight.classList.add('open-right');
+                
+                // Add tag indicating doors are open to handle ambient leak lights
+                setTimeout(() => {
+                    gateOverlay.classList.add('gate-left-opened');
+                }, 500);
+
+                // 4. Trigger Divine Light Flare and Gold Glitter Explosion
+                const centerX = window.innerWidth / 2;
+                const centerY = window.innerHeight / 2;
+                const flare = document.getElementById('light-flare');
+                
+                // Start flare expansion & glitter explosion exactly when the doors begin to divide (around 300ms)
+                setTimeout(() => {
+                    if (flare) {
+                        flare.classList.add('flare-active');
+                        // Fade out the flare gradually
+                        setTimeout(() => {
+                            flare.style.opacity = '0';
+                        }, 500);
+                    }
+                    
+                    // Spawn a massive radiating glitter burst of 80 golden stars
+                    for (let i = 0; i < 80; i++) {
+                        particlesArray.push(new SparkleParticle(centerX, centerY, true));
+                    }
+                }, 400);
+
+                // 5. Reveal invitation card with a slight delay
+                setTimeout(() => {
+                    invitationCard.classList.add('reveal-card');
+                }, 800);
+
+                // 6. Cleanup the gate overlay
+                setTimeout(() => {
+                    gateOverlay.classList.add('gate-overlay-fadeout');
+                    setTimeout(() => {
+                        gateOverlay.style.display = 'none';
+                    }, 1200);
+                }, 2500);
+            });
+        });
+    </script>
+</body>
+</html>
